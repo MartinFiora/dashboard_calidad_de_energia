@@ -6,7 +6,11 @@ import streamlit as st
 @st.cache_data
 def procesar_datos_fluke(archivo):
     """
-    Lee el archivo CSV subido, ajusta el índice temporal y devuelve un diccionario con las subtablas.
+    Lee y procesa el archivo CSV generado por el analizador Fluke 435.
+    Limpia los nombres de las columnas, formatea el índice temporal, calcula 
+    los metadatos de la medición (duración, intervalos, muestras) y segmenta 
+    los datos en subtablas específicas por magnitud (tensiones, corrientes, 
+    frecuencia y armónicos). Retorna un diccionario con los DataFrames resultantes.
     """
     df_fluke = pd.read_csv(
         archivo,
@@ -77,7 +81,12 @@ def detectar_anomalias(
     label_lim_inf: str | None = "",
     label_lim_sup: str | None = ""
 ) -> pd.DataFrame:
-    
+    """
+    Escanea las series temporales de un DataFrame para identificar las mediciones 
+    que superan el límite superior o caen por debajo del límite inferior definidos. 
+    Devuelve un DataFrame estructurado y ordenado cronológicamente con el registro 
+    detallado de cada evento (fecha, fase afectada, valor registrado y límite sobrepasado).
+    """
     anomalias = []
     
     for f in fases:
@@ -130,7 +139,12 @@ def resumir_series(
     prefijo: str | None = "",
     label_unidad: str | None = ""
 ) -> pd.DataFrame:
-    
+    """
+    Calcula estadísticos descriptivos clave (mínimo, máximo, promedio, 
+    desviación estándar, coeficiente de variación y percentiles 90/95/99) 
+    para los valores medios de las fases especificadas. Retorna un DataFrame 
+    formateado para la interfaz, con los estadísticos como filas y las fases como columnas.
+    """
     resumen = {}
     
     for f in fases:

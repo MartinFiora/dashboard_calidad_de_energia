@@ -11,7 +11,12 @@ def plot_bandas_trifasico(
     lim_inf: float | None = None,
     lim_sup: float | None = None,
 ) -> go.Figure:
-
+    """
+    Genera un gráfico interactivo temporal (Plotly) de variables eléctricas por fase. 
+    Dibuja el valor medio como línea continua y sombrea el área entre los registros 
+    mínimos y máximos de cada intervalo. Si se definen límites normativos, traza 
+    líneas de referencia horizontales y resalta los valores atípicos (outliers) con marcadores.
+    """
     fig = go.Figure()
 
     for f in fases:
@@ -123,7 +128,10 @@ def plot_matriz_correlacion(
     prefijo: str = "",
 ) -> go.Figure:
     """
-    Genera una matriz de correlación ordenada mediante clustering jerárquico.
+    Genera un mapa de calor interactivo de Plotly que representa la matriz 
+    de correlación de Pearson para las variables filtradas (ej. armónicos). Aplica 
+    clustering jerárquico para reordenar la matriz automáticamente, agrupando 
+    visualmente las variables que presentan comportamientos correlacionados.
     """
     # 1. Filtrar variables y descartar columnas con ceros
     df_arm = df.filter(regex=rf"^(?!.*ng){prefijo}.*med").loc[:, lambda x: (x != 0).any()]
