@@ -3,7 +3,6 @@ import streamlit as st
 from utils.charts import plot_bandas_trifasico
 from utils.data_processing import detectar_anomalias, resumir_series
 
-
 st.title("Análisis de Corrientes")
 
 if 'tablas_procesadas' in st.session_state:
@@ -34,29 +33,15 @@ if 'tablas_procesadas' in st.session_state:
         st.header("Configuración de límites normativos")
         
         st.subheader("Corrientes de Fase (L1, L2, L3)")
-        col1, col2 = st.columns(2)
-        with col1:
-            usar_lim_inf = st.toggle("Evaluar baja corriente (lím. inferior)", value=False)
-            val_lim_inf = st.number_input(
-                "Límite inferior (A)", 
-                value=0.0, 
-                step=1.0, 
-                format="%.2f",
-                disabled=not usar_lim_inf
-            )
-            # Si está habilitado usa el valor, si no, le pasa None al backend
-            lim_inf_fase = val_lim_inf if usar_lim_inf else None
-            
-        with col2:
-            usar_lim_sup = st.toggle("Evaluar sobrecorrientes (lím. superior)", value=False)
-            val_lim_sup = st.number_input(
-                "Límite superior (A)", 
-                value=100.0, 
-                step=1.0, 
-                format="%.2f",
-                disabled=not usar_lim_sup
-            )
-            lim_sup_fase = val_lim_sup if usar_lim_sup else None
+        usar_lim_sup_fase = st.toggle("Evaluar sobrecorrientes en línea (lím. superior)", value=False)
+        val_lim_sup_fase = st.number_input(
+            "Límite superior (A)", 
+            value=100.0, 
+            step=1.0, 
+            format="%.2f",
+            disabled=not usar_lim_sup_fase
+        )
+        lim_sup_fase = val_lim_sup_fase if usar_lim_sup_fase else None
             
         st.divider()
         
@@ -76,7 +61,6 @@ if 'tablas_procesadas' in st.session_state:
     # ==========================================
 
     # Tabla estadísticos de resumen
-    
     df_resumen_corriente = resumir_series(
         df=df_corrientes,
         fases=fases_l,
@@ -89,7 +73,6 @@ if 'tablas_procesadas' in st.session_state:
         df=df_corrientes, 
         fases=fases_l[0:3], 
         prefijo="corriente_", 
-        lim_inf=lim_inf_fase, 
         lim_sup=lim_sup_fase,
     )
     fig_corriente_linea.update_layout(
@@ -104,9 +87,7 @@ if 'tablas_procesadas' in st.session_state:
         fases=fases_l[0:3], 
         prefijo="corriente_", 
         label_unidad="[A]",
-        lim_inf=lim_inf_fase, 
         lim_sup=lim_sup_fase, 
-        label_lim_inf="Baja corriente", 
         label_lim_sup="Sobrecorriente",
     )
 
@@ -162,7 +143,7 @@ if 'tablas_procesadas' in st.session_state:
         # ==========================
         st.subheader("1. Corriente de línea")
         
-        if not usar_lim_inf and not usar_lim_sup:
+        if not usar_lim_sup_fase:
             st.warning("⚠️ Control de anomalías de línea desactivado. Podés habilitarlo en la pestaña de Configuración.")
             
         elif not df_eventos_linea.empty:
@@ -171,23 +152,12 @@ if 'tablas_procesadas' in st.session_state:
                 "fuera de norma en las fases de línea."
             )
             st.dataframe(df_eventos_linea, width="stretch")
-            # Aviso de desactivación parcial si hubo eventos de un tipo pero el otro estaba apagado
-            if not usar_lim_inf:
-                st.warning("Nota: Las corrientes mínimas no se están evaluando.")
-            elif not usar_lim_sup:
-                st.warning("Nota: Las sobrecorrientes no se están evaluando.")
                 
         else:
-            # No hay eventos, pero avisamos si falta evaluar una mitad
-            if not usar_lim_inf:
-                st.warning("No se detectaron sobrecorrientes (Control de corriente mínima desactivado).")
-            elif not usar_lim_sup:
-                st.warning("No se detectaron corrientes bajas (Control de sobrecorrientes desactivado).")
-            else:
-                st.success(
-                    "No se detectaron anomalías en corrientes de fase. "
-                    "El suministro se mantuvo dentro de los parámetros."
-                )
+            st.success(
+                "No se detectaron anomalías en corrientes de fase. "
+                "El suministro se mantuvo dentro de los parámetros."
+            )
                 
         st.divider()
         

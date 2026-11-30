@@ -21,14 +21,14 @@ st.markdown("""
     </style>
 """, unsafe_allow_html=True)
 
-st.title("📄 Reporte de Calidad de Energía")
+st.title("📄 Reporte de medición")
 st.divider()
 
 if 'tablas_procesadas' in st.session_state:
     tablas = st.session_state['tablas_procesadas']
 
     # CONTROLES DEL REPORTE
-    with st.expander("⚙️ Configuración del Reporte", expanded=True):
+    with st.expander("⚙️ Configuración del reporte", expanded=True):
         col1, col2 = st.columns(2)
         with col1:
             inc_tension = st.toggle("Incluir Análisis de Tensiones", value=True)
