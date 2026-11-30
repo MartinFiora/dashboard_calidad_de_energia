@@ -90,6 +90,10 @@ if 'tablas_procesadas' in st.session_state:
         label_lim_sup="Sobrefrecuencia",
     )
 
+    # Guardar caché para el reporte automático
+    st.session_state['rep_df_resumen_frecuencia'] = df_resumen_frecuencia
+    st.session_state['rep_fig_frecuencia'] = fig_frecuencia
+
     # ==========================================
     # 4. RENDERIZADO VISUAL
     # ==========================================

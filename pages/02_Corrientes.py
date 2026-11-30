@@ -114,6 +114,11 @@ if 'tablas_procesadas' in st.session_state:
         label_lim_sup="Sobrecorriente",
     )
 
+    # Guardar caché para el reporte automático
+    st.session_state['rep_df_resumen_corriente'] = df_resumen_corriente
+    st.session_state['rep_fig_corriente_linea'] = fig_corriente_linea
+    st.session_state['rep_fig_corriente_neutro'] = fig_corriente_neutro
+
     # ==========================================
     # 4. RENDERIZADO VISUAL
     # ==========================================

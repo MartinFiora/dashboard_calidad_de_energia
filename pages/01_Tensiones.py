@@ -133,6 +133,11 @@ if 'tablas_procesadas' in st.session_state:
         label_lim_sup="Sobretensión",
     )
 
+    # Guardar caché para el reporte automático
+    st.session_state['rep_df_resumen_tension'] = df_resumen_tension
+    st.session_state['rep_fig_tension_linea'] = fig_tension_linea
+    st.session_state['rep_fig_tension_neutro'] = fig_tension_neutro
+
     # ==========================================
     # 4. RENDERIZADO VISUAL
     # ==========================================

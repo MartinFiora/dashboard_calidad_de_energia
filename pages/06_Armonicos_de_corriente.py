@@ -86,6 +86,11 @@ if 'tablas_procesadas' in st.session_state:
         label_lim_sup="Distorsión alta", 
     )
 
+    # Guardar caché para el reporte automático
+    st.session_state['rep_df_resumen_thd_a'] = df_resumen_thd
+    st.session_state['rep_fig_arm_corriente'] = fig_arm_corriente
+    st.session_state['rep_fig_arm_heatmap_a'] = fig_arm_heatmap
+
     # ==========================================
     # 4. RENDERIZADO VISUAL
     # ==========================================

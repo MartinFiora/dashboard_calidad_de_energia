@@ -179,6 +179,13 @@ if 'tablas_procesadas' in st.session_state:
         label_lim_inf="Bajo factor de potencia",
     )
 
+    # Guardar caché para el reporte automático
+    st.session_state['rep_df_resumen_potencias'] = df_resumen_potencias
+    st.session_state['rep_fig_pot_aparente'] = fig_pot_aparente
+    st.session_state['rep_fig_pot_activa'] = fig_pot_activa
+    st.session_state['rep_fig_pot_reactiva'] = fig_pot_reactiva 
+    st.session_state['rep_fig_fdp'] = fig_fdp 
+
 
     # ==========================================
     # 4. RENDERIZADO VISUAL
