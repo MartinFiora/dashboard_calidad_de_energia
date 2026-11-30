@@ -1,5 +1,8 @@
 import pandas as pd
 import plotly.graph_objects as go
+import plotly.express as px
+from scipy.cluster.hierarchy import linkage, leaves_list
+from scipy.spatial.distance import squareform
 
 def plot_bandas_trifasico(
     df: pd.DataFrame,
@@ -111,5 +114,47 @@ def plot_bandas_trifasico(
     )
 
     fig.update_xaxes(tickformat="%d/%m %H:%M")
+
+    return fig
+
+
+def plot_matriz_correlacion(
+    df: pd.DataFrame,
+    prefijo: str = "",
+) -> go.Figure:
+    """
+    Genera una matriz de correlación ordenada mediante clustering jerárquico.
+    """
+    # 1. Filtrar variables y descartar columnas con ceros
+    df_arm = df.filter(regex=rf"^(?!.*ng){prefijo}.*med").loc[:, lambda x: (x != 0).any()]
+
+    # 2. Limpieza y formato de nombres de columnas
+    df_arm.columns = (
+        df_arm.columns
+        .str.replace(prefijo, "H", regex=False)
+        .str.replace("_med", "", regex=False)
+        .str.upper()
+    )
+    
+    # 3. Cálculo de la matriz de correlación
+    corr = df_arm.corr(method="pearson")
+
+    # 4. Clustering jerárquico para ordenar la matriz
+    dist = 1 - corr.abs()
+    z_cluster = linkage(squareform(dist, checks=False), method="complete")
+    orden = corr.columns[leaves_list(z_cluster)]
+    corr_ordenada = corr.loc[orden, orden]
+
+    # 5. Generación del heatmap
+    fig = px.imshow(
+        corr_ordenada,
+        color_continuous_scale="RdBu_r",
+        zmin=-1,
+        zmax=1,
+        text_auto=".2f",
+        aspect="equal",
+    )
+    
+    fig.update_coloraxes(showscale=False)
 
     return fig
