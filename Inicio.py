@@ -33,6 +33,16 @@ else:
     
     archivo = st.file_uploader("Subir reporte de Fluke 435 (CSV)", type=["csv"])
 
+    # --------- Botón de archivo de prueba ------------
+    st.markdown("**¿No tenés un archivo?**")
+    if st.button("Cargar archivo de prueba"):
+        with st.spinner("Procesando datos de prueba..."):
+            # Ruta local local en lugar del archivo subido
+            tablas_procesadas = procesar_datos_fluke("data/original_fluke.csv")
+            st.session_state['tablas_procesadas'] = tablas_procesadas
+            st.rerun()
+    # -------------------------------------------------
+
     st.markdown("""
     Una vez cargados los datos, podrás explorar las siguientes secciones:
     - **Tensiones:** Perfiles de voltaje y anomalías.
@@ -44,9 +54,5 @@ else:
     if archivo is not None:
         with st.spinner("Procesando datos..."):
             tablas_procesadas = procesar_datos_fluke(archivo)
-            
-            # Guardamos todo en la sesión temporal
             st.session_state['tablas_procesadas'] = tablas_procesadas
-            
-            # Recargamos la página para que pase al "ESTADO 1"
             st.rerun()
