@@ -8,6 +8,13 @@ st.markdown("""
         section[data-testid="stSidebar"] {display: none;}
         [data-testid="stExpander"] {display: none !important;}
         [data-testid="stAlert"] {display: none !important;}
+
+        /* Libera los contenedores principales para que fluyan en varias páginas */
+         html, body, .stApp, [data-testid="stAppViewContainer"], .main, .block-container {
+            height: auto !important;
+            overflow: visible !important;
+            position: static !important;
+        }
         
         /* Solo quitamos los márgenes para aprovechar el ancho de la hoja */
         .block-container {
