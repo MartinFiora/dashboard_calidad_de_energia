@@ -118,8 +118,7 @@ if 'tablas_procesadas' in st.session_state:
             
         elif not df_eventos_frecuencia.empty:
             st.error(
-                f"Se detectaron {len(df_eventos_frecuencia)} eventos "
-                "fuera de norma."
+                f"Se detectaron {len(df_eventos_frecuencia)} eventos fuera de norma."
             )
             st.dataframe(df_eventos_frecuencia, width="stretch")
             
@@ -143,5 +142,5 @@ if 'tablas_procesadas' in st.session_state:
 
 else:
     st.warning(
-        "Por favor, sube y procesa el archivo CSV desde la página de Inicio primero."
+        "Por favor, procesá el archivo CSV desde la página de Inicio primero."
     )

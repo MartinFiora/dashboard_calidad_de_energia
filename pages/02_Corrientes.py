@@ -149,12 +149,11 @@ if 'tablas_procesadas' in st.session_state:
         st.subheader("1. Corriente de línea")
         
         if not usar_lim_sup_fase:
-            st.warning("⚠️ Control de anomalías de línea desactivado. Podés habilitarlo en la pestaña de Configuración.")
+            st.warning("⚠️ Control de anomalías desactivado. Podés habilitarlo en la pestaña de Configuración.")
             
         elif not df_eventos_linea.empty:
             st.error(
-                f"Se detectaron {len(df_eventos_linea)} eventos "
-                "fuera de norma en las fases de línea."
+                f"Se detectaron {len(df_eventos_linea)} eventos fuera de norma en las fases de línea."
             )
             st.dataframe(df_eventos_linea, width="stretch")
                 
@@ -172,12 +171,11 @@ if 'tablas_procesadas' in st.session_state:
         st.subheader("2. Corriente de neutro")
         
         if not usar_lim_neutro:
-            st.warning("⚠️ Control de anomalías de neutro desactivado. Podés habilitarlo en la pestaña de Configuración.")
+            st.warning("⚠️ Control de anomalías desactivado. Podés habilitarlo en la pestaña de Configuración.")
             
         elif not df_eventos_neutro.empty:
             st.error(
-                f"Se detectaron {len(df_eventos_neutro)} eventos "
-                "fuera de norma en el neutro."
+                f"Se detectaron {len(df_eventos_neutro)} eventos fuera de norma en el neutro."
             )
             st.dataframe(df_eventos_neutro, width="stretch")
             
@@ -189,6 +187,5 @@ if 'tablas_procesadas' in st.session_state:
 
 else:
     st.warning(
-        "Por favor, sube y procesa el archivo CSV desde "
-        "la página de Inicio primero."
+        "Por favor, procesá el archivo CSV desde la página de Inicio primero."
     )

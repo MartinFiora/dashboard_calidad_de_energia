@@ -36,7 +36,7 @@ if 'tablas_procesadas' in st.session_state:
         st.subheader("Tensiones de Fase (L1, L2, L3)")
         col1, col2 = st.columns(2)
         with col1:
-            usar_lim_inf = st.toggle("Evaluar subtensiones (lím. inferior)", value=True)
+            usar_lim_inf = st.toggle("Evaluar subtensiones (lím. inferior)", value=False)
             val_lim_inf = st.number_input(
                 "Límite inferior (V)", 
                 value=198.0, 
@@ -48,7 +48,7 @@ if 'tablas_procesadas' in st.session_state:
             lim_inf_fase = val_lim_inf if usar_lim_inf else None
             
         with col2:
-            usar_lim_sup = st.toggle("Evaluar sobretensiones (lím. superior)", value=True)
+            usar_lim_sup = st.toggle("Evaluar sobretensiones (lím. superior)", value=False)
             val_lim_sup = st.number_input(
                 "Límite superior (V)", 
                 value=242.0, 
@@ -61,7 +61,7 @@ if 'tablas_procesadas' in st.session_state:
         st.divider()
         
         st.subheader("Tensión de Neutro (NG)")
-        usar_lim_neutro = st.toggle("Evaluar sobretensión en neutro", value=True)
+        usar_lim_neutro = st.toggle("Evaluar sobretensión en neutro", value=False)
         val_lim_neutro = st.number_input(
             "Límite superior Neutro (V)", 
             value=4.4, 
@@ -168,12 +168,11 @@ if 'tablas_procesadas' in st.session_state:
         st.subheader("1. Tensión de línea")
         
         if not usar_lim_inf and not usar_lim_sup:
-            st.warning("⚠️ Control de anomalías de línea desactivado. Podés habilitarlo en la pestaña de Configuración.")
+            st.warning("⚠️ Control de anomalías desactivado. Podés habilitarlo en la pestaña de Configuración.")
             
         elif not df_eventos_linea.empty:
             st.error(
-                f"Se detectaron {len(df_eventos_linea)} eventos "
-                "fuera de norma en las fases de línea."
+                f"Se detectaron {len(df_eventos_linea)} eventos fuera de norma en las fases de línea."
             )
             st.dataframe(df_eventos_linea, width="stretch")
             # Aviso de desactivación parcial si hubo eventos de un tipo pero el otro estaba apagado
@@ -183,7 +182,7 @@ if 'tablas_procesadas' in st.session_state:
                 st.warning("Nota: Las sobretensiones no se están evaluando.")
                 
         else:
-            # No hay eventos, pero avisamos si falta evaluar una mitad
+            # No hay eventos, pero se avisa si falta evaluar una mitad
             if not usar_lim_inf:
                 st.warning("No se detectaron sobretensiones (Control de subtensiones desactivado).")
             elif not usar_lim_sup:
@@ -202,12 +201,11 @@ if 'tablas_procesadas' in st.session_state:
         st.subheader("2. Tensión de neutro")
         
         if not usar_lim_neutro:
-            st.warning("⚠️ Control de anomalías de neutro desactivado. Podés habilitarlo en la pestaña de Configuración.")
+            st.warning("⚠️ Control de anomalías desactivado. Podés habilitarlo en la pestaña de Configuración.")
             
         elif not df_eventos_neutro.empty:
             st.error(
-                f"Se detectaron {len(df_eventos_neutro)} eventos "
-                "fuera de norma en el neutro."
+                f"Se detectaron {len(df_eventos_neutro)} eventos fuera de norma en el neutro."
             )
             st.dataframe(df_eventos_neutro, width="stretch")
             
@@ -219,6 +217,5 @@ if 'tablas_procesadas' in st.session_state:
 
 else:
     st.warning(
-        "Por favor, sube y procesa el archivo CSV desde "
-        "la página de Inicio primero."
+        "Por favor, procesá el archivo CSV desde la página de Inicio primero."
     )

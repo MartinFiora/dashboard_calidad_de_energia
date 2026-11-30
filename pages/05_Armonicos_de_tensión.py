@@ -135,5 +135,5 @@ if 'tablas_procesadas' in st.session_state:
 
 else:
     st.warning(
-        "Por favor, sube y procesa el archivo CSV desde la página de Inicio primero."
+        "Por favor, procesá el archivo CSV desde la página de Inicio primero."
     )

@@ -288,4 +288,4 @@ if 'tablas_procesadas' in st.session_state:
         st.divider()
 
 else:
-    st.warning("Por favor, sube y procesa el archivo CSV desde la página de Inicio primero.")
+    st.warning("Por favor, procesá el archivo CSV desde la página de Inicio primero.")

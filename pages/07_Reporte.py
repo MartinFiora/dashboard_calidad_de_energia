@@ -16,7 +16,7 @@ st.markdown("""
             position: static !important;
         }
         
-        /* Solo quitamos los márgenes para aprovechar el ancho de la hoja */
+        /* Quita margenes para aprovechar el ancho de la hoja */
         .block-container {
             padding-top: 1rem !important; 
             padding-bottom: 1rem !important;
@@ -46,7 +46,7 @@ if 'tablas_procesadas' in st.session_state:
             inc_arm_corriente = st.toggle("Incluir Análisis de armónicos de corriente", value=True)
             
         
-        st.info("🖨️ Cuando estés listo, presiona **Ctrl + P** (o Cmd + P en Mac) y selecciona 'Guardar como PDF'.")
+        st.info("🖨️ Una vez configurado el reporte, presiona **Ctrl + P** (o Cmd + P en Mac) y selecciona 'Guardar como PDF'.")
 
     # RENDERIZADO DEL REPORTE
     
@@ -160,4 +160,4 @@ if 'tablas_procesadas' in st.session_state:
         st.divider()
 
 else:
-    st.warning("Por favor, subí y procesá un archivo desde la página 'Inicio' primero.")
+    st.warning("Por favor, procesá un archivo desde la página 'Inicio' primero.")
