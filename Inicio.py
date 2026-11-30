@@ -9,9 +9,12 @@ st.set_page_config(
     initial_sidebar_state="expanded"
 )
 
-# Título y bienvenida
-st.title("⚡ Dashboard de Calidad de Energía")
-st.markdown("Bienvenido a la plataforma de análisis de redes eléctricas.")
+# Título
+st.title("⚡ Dashboard de calidad de energía")
+st.markdown(""" 
+Esta herramienta está pensada para automatizar el análisis, la exploración y 
+la generación de reportes a partir de datos registrados con analizadores **Fluke 435 II**.
+""")
 
 # ESTADO 1: Ya hay un archivo procesado en memoria
 if 'tablas_procesadas' in st.session_state:
@@ -20,14 +23,14 @@ if 'tablas_procesadas' in st.session_state:
     st.subheader("Resumen de la medición")
     st.table(st.session_state['tablas_procesadas']['df_metadata'])
     
-    st.info("👈 Utiliza el menú lateral para explorar Tensiones, Corrientes, Potencia y Armónicos.")
+    st.info("👈 Usá el menú lateral para explorar las variables eléctricas registradas en tu medición.")
     
     # Botón para limpiar todo y subir un archivo nuevo
     if st.button("Cargar un archivo nuevo"):
         st.session_state.clear() # Borra todo de la memoria
         st.rerun()               # Recarga la página instantáneamente
 
-# ESTADO 2: No hay archivo cargado aún
+# ESTADO 2: No hay ningún archivo cargado
 else:
     st.markdown("Para comenzar a analizar los datos, cargá tu archivo CSV generado por el analizador de redes Fluke 435:")
     
@@ -44,12 +47,15 @@ else:
     # -------------------------------------------------
 
     st.markdown("""
-    Una vez cargados los datos, podrás explorar las siguientes secciones:
-    - **Tensiones:** Perfiles de voltaje y anomalías.
-    - **Corrientes:** Comportamiento de las cargas y desbalances.
-    - **Potencia y Energía:** Análisis de potencias activa, reactiva y aparente.
-    - **Armónicos:** Distorsión armónica (THD) y espectro de frecuencias.
-    """)
+        Una vez cargados los datos vas a poder explorar las siguientes secciones:
+        - **Tensiones:** Perfiles de tensión de fase/neutro y registro de anomalías.
+        - **Corrientes:** Comportamiento de las cargas y detección de sobrecorrientes.
+        - **Frecuencia:** Perfil de la frecuencia del sistema y eventos fuera de norma.
+        - **Potencias:** Evolución de la potencia activa, reactiva, aparente y factor de potencia.
+        - **Armónicos de tensión:** Distorsión armónica total de tensión (THDv) y matriz de correlación.
+        - **Armónicos de corriente:** Distorsión armónica total de corriente (THDi) y matriz de correlación.
+        - **Reporte:** Resumen general y exportación del informe de calidad de energía en PDF.
+        """)
 
     if archivo is not None:
         with st.spinner("Procesando datos..."):
