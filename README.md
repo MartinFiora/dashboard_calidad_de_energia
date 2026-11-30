@@ -51,7 +51,7 @@ dashboard_calidad_de_energia/
 
 1. **Clonar el repositorio:**
    ```bash
-   git clone [https://github.com/MartinFiora/dashboard_calidad_de_energia.git](https://github.com/MartinFiora/dashboard_calidad_de_energia.git)
+   git clone https://github.com/MartinFiora/dashboard_calidad_de_energia.git
    cd dashboard_calidad_de_energia
    ```
 
