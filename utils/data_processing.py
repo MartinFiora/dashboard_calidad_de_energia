@@ -52,14 +52,16 @@ def procesar_datos_fluke(archivo):
     df_tensiones = df_fluke.filter(regex=r'^tension_(l[123]n|ng)_') 
     df_corrientes = df_fluke.filter(regex=r'^corriente_(l[123]|n)_')
     df_frecuencia = df_fluke.filter(regex=r'^frecuencia_')
-    df_arm_tension = df_fluke.filter(regex=r'^armonicos_tension')
-    df_arm_corriente = df_fluke.filter(regex=r'^armonicos_corriente')
+    df_potencias = df_fluke.filter(regex=r'^(potencia_activa|va_full_clasico|var_clas|pf_clasico)_total_')
+    df_arm_tension = df_fluke.filter(regex=r'^(?!.*ng)(thd_v|armonicos_tension)')
+    df_arm_corriente = df_fluke.filter(regex=r'^(?!.*_n_)(thd_a|armonicos_corriente)')
 
     # Retornar todo empaquetado en un diccionario
     return {
         'df_tensiones': df_tensiones,
         'df_corrientes': df_corrientes,
         'df_frecuencia': df_frecuencia,
+        'df_potencias': df_potencias,
         'df_arm_tension': df_arm_tension,
         'df_arm_corriente': df_arm_corriente,
         'df_metadata': df_metadata
@@ -83,7 +85,7 @@ def detectar_anomalias(
         col_min = f"{prefijo}{f['id']}_min"
         col_max = f"{prefijo}{f['id']}_max"
         
-        # 1. Detectar valores por encima del limite
+        # 1. Detectar valores por debajo del limite
         if lim_inf is not None:
             df_sub = df[df[col_min] < lim_inf]
             for fecha, row in df_sub.iterrows():
@@ -95,14 +97,14 @@ def detectar_anomalias(
                     "Tipo evento": label_lim_inf
                 })
                 
-        # 2. Detectar valores por debajo del limite
+        # 2. Detectar valores por encima del limite
         if lim_sup is not None:
             df_sobre = df[df[col_max] > lim_sup]
             for fecha, row in df_sobre.iterrows():
                 anomalias.append({
                     "Fecha y Hora": fecha,
                     "Fase afectada": fase_nombre,
-                    f"Valor {label_unidad}": round(row[col_min], 2),
+                    f"Valor {label_unidad}": round(row[col_max], 2),
                     f"Límite {label_unidad}": lim_sup,
                     "Tipo evento": label_lim_sup
                 })
