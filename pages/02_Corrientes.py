@@ -59,65 +59,65 @@ if 'tablas_procesadas' in st.session_state:
     # ==========================================
     # 3. CÁLCULOS BACKEND
     # ==========================================
+    with st.spinner("Procesando gráficos y tablas..."):
+        # Tabla estadísticos de resumen
+        df_resumen_corriente = resumir_series(
+            df=df_corrientes,
+            fases=fases_l,
+            prefijo="corriente_",
+            label_unidad="[A]"
+        )
 
-    # Tabla estadísticos de resumen
-    df_resumen_corriente = resumir_series(
-        df=df_corrientes,
-        fases=fases_l,
-        prefijo="corriente_",
-        label_unidad="[A]"
-    )
+        # Gráfico Fase
+        fig_corriente_linea = plot_bandas_trifasico(
+            df=df_corrientes, 
+            fases=fases_l[0:3], 
+            prefijo="corriente_", 
+            lim_sup=lim_sup_fase,
+        )
+        fig_corriente_linea.update_layout(
+            yaxis_title="Corriente (A)",
+            yaxis={"hoverformat": ".2f", "ticksuffix": " A"},
+            margin=dict(l=0, r=0, t=30, b=0),
+        )
 
-    # Gráfico Fase
-    fig_corriente_linea = plot_bandas_trifasico(
-        df=df_corrientes, 
-        fases=fases_l[0:3], 
-        prefijo="corriente_", 
-        lim_sup=lim_sup_fase,
-    )
-    fig_corriente_linea.update_layout(
-        yaxis_title="Corriente (A)",
-        yaxis={"hoverformat": ".2f", "ticksuffix": " A"},
-        margin=dict(l=0, r=0, t=30, b=0),
-    )
+        # Tabla Fase
+        df_eventos_linea = detectar_anomalias(
+            df=df_corrientes, 
+            fases=fases_l[0:3], 
+            prefijo="corriente_", 
+            label_unidad="[A]",
+            lim_sup=lim_sup_fase, 
+            label_lim_sup="Sobrecorriente",
+        )
 
-    # Tabla Fase
-    df_eventos_linea = detectar_anomalias(
-        df=df_corrientes, 
-        fases=fases_l[0:3], 
-        prefijo="corriente_", 
-        label_unidad="[A]",
-        lim_sup=lim_sup_fase, 
-        label_lim_sup="Sobrecorriente",
-    )
+        # Gráfico Neutro
+        fig_corriente_neutro = plot_bandas_trifasico(
+            df=df_corrientes, 
+            fases=fases_l[3:], 
+            prefijo="corriente_", 
+            lim_sup=lim_sup_neutro,
+        )
+        fig_corriente_neutro.update_layout(
+            yaxis_title="Corriente (A)",
+            yaxis={"hoverformat": ".2f", "ticksuffix": " A"},
+            margin=dict(l=0, r=0, t=30, b=0),
+        )
 
-    # Gráfico Neutro
-    fig_corriente_neutro = plot_bandas_trifasico(
-        df=df_corrientes, 
-        fases=fases_l[3:], 
-        prefijo="corriente_", 
-        lim_sup=lim_sup_neutro,
-    )
-    fig_corriente_neutro.update_layout(
-        yaxis_title="Corriente (A)",
-        yaxis={"hoverformat": ".2f", "ticksuffix": " A"},
-        margin=dict(l=0, r=0, t=30, b=0),
-    )
+        # Tabla Neutro
+        df_eventos_neutro = detectar_anomalias(
+            df=df_corrientes, 
+            fases=fases_l[3:], 
+            label_unidad="[A]",
+            prefijo="corriente_", 
+            lim_sup=lim_sup_neutro, 
+            label_lim_sup="Sobrecorriente",
+        )
 
-    # Tabla Neutro
-    df_eventos_neutro = detectar_anomalias(
-        df=df_corrientes, 
-        fases=fases_l[3:], 
-        label_unidad="[A]",
-        prefijo="corriente_", 
-        lim_sup=lim_sup_neutro, 
-        label_lim_sup="Sobrecorriente",
-    )
-
-    # Guardar caché para el reporte automático
-    st.session_state['rep_df_resumen_corriente'] = df_resumen_corriente
-    st.session_state['rep_fig_corriente_linea'] = fig_corriente_linea
-    st.session_state['rep_fig_corriente_neutro'] = fig_corriente_neutro
+        # Guardar caché para el reporte automático
+        st.session_state['rep_df_resumen_corriente'] = df_resumen_corriente
+        st.session_state['rep_fig_corriente_linea'] = fig_corriente_linea
+        st.session_state['rep_fig_corriente_neutro'] = fig_corriente_neutro
 
     # ==========================================
     # 4. RENDERIZADO VISUAL

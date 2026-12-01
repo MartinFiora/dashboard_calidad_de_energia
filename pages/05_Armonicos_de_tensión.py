@@ -48,49 +48,49 @@ if 'tablas_procesadas' in st.session_state:
     # ==========================================
     # 3. CÁLCULOS BACKEND
     # ==========================================
+    with st.spinner("Procesando gráficos y tablas..."):
+        # Tabla estadísticos de resumen
+        
+        df_resumen_thd = resumir_series(
+            df=df_arm_tension,
+            fases=fases_ln,
+            prefijo="thd_v_",
+            label_unidad="[%f]"
+        )
 
-    # Tabla estadísticos de resumen
-    
-    df_resumen_thd = resumir_series(
-        df=df_arm_tension,
-        fases=fases_ln,
-        prefijo="thd_v_",
-        label_unidad="[%f]"
-    )
+        # Gráfico THDv
+        fig_arm_tension = plot_bandas_trifasico(
+            df=df_arm_tension, 
+            fases=fases_ln,
+            prefijo="thd_v_", 
+            lim_sup=lim_sup_fase, 
+        )
+        fig_arm_tension.update_layout(
+            yaxis_title="THDv (%f)",
+            yaxis={"hoverformat": ".2f", "ticksuffix": " %f"},
+            margin=dict(l=0, r=0, t=30, b=0),
+        )
 
-    # Gráfico THDv
-    fig_arm_tension = plot_bandas_trifasico(
-        df=df_arm_tension, 
-        fases=fases_ln,
-        prefijo="thd_v_", 
-        lim_sup=lim_sup_fase, 
-    )
-    fig_arm_tension.update_layout(
-        yaxis_title="THDv (%f)",
-        yaxis={"hoverformat": ".2f", "ticksuffix": " %f"},
-        margin=dict(l=0, r=0, t=30, b=0),
-    )
+        # Gráfico Heatmap de correlaciones
+        fig_arm_heatmap = plot_matriz_correlacion(
+            df=df_arm_tension,
+            prefijo="armonicos_tension"
+        ).update_layout(height=800)
 
-    # Gráfico Heatmap de correlaciones
-    fig_arm_heatmap = plot_matriz_correlacion(
-        df=df_arm_tension,
-        prefijo="armonicos_tension"
-    ).update_layout(height=800)
+        # Tabla THDv
+        df_eventos_thd = detectar_anomalias(
+            df=df_arm_tension, 
+            fases=fases_ln, 
+            prefijo="thd_v_",
+            label_unidad="[%f]",
+            lim_sup=lim_sup_fase, 
+            label_lim_sup="Distorsión alta", 
+        )
 
-    # Tabla THDv
-    df_eventos_thd = detectar_anomalias(
-        df=df_arm_tension, 
-        fases=fases_ln, 
-        prefijo="thd_v_",
-        label_unidad="[%f]",
-        lim_sup=lim_sup_fase, 
-        label_lim_sup="Distorsión alta", 
-    )
-
-    # Guardar caché para el reporte automático
-    st.session_state['rep_df_resumen_thd_v'] = df_resumen_thd
-    st.session_state['rep_fig_arm_tension'] = fig_arm_tension
-    st.session_state['rep_fig_arm_heatmap_v'] = fig_arm_heatmap
+        # Guardar caché para el reporte automático
+        st.session_state['rep_df_resumen_thd_v'] = df_resumen_thd
+        st.session_state['rep_fig_arm_tension'] = fig_arm_tension
+        st.session_state['rep_fig_arm_heatmap_v'] = fig_arm_heatmap
 
     # ==========================================
     # 4. RENDERIZADO VISUAL

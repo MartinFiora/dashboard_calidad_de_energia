@@ -74,69 +74,69 @@ if 'tablas_procesadas' in st.session_state:
     # ==========================================
     # 3. CÁLCULOS BACKEND
     # ==========================================
+    with st.spinner("Procesando gráficos y tablas..."):
+        # Tabla estadísticos de resumen
+        
+        df_resumen_tension = resumir_series(
+            df=df_tensiones,
+            fases=fases_ln,
+            prefijo="tension_",
+            label_unidad="[V]"
+        )
 
-    # Tabla estadísticos de resumen
-    
-    df_resumen_tension = resumir_series(
-        df=df_tensiones,
-        fases=fases_ln,
-        prefijo="tension_",
-        label_unidad="[V]"
-    )
+        # Gráfico Fase
+        fig_tension_linea = plot_bandas_trifasico(
+            df=df_tensiones, 
+            fases=fases_ln[0:3], 
+            prefijo="tension_", 
+            lim_inf=lim_inf_fase, 
+            lim_sup=lim_sup_fase,
+        )
+        fig_tension_linea.update_layout(
+            yaxis_title="Tensión (V)",
+            yaxis={"hoverformat": ".2f", "ticksuffix": " V"},
+            margin=dict(l=0, r=0, t=30, b=0),
+        )
 
-    # Gráfico Fase
-    fig_tension_linea = plot_bandas_trifasico(
-        df=df_tensiones, 
-        fases=fases_ln[0:3], 
-        prefijo="tension_", 
-        lim_inf=lim_inf_fase, 
-        lim_sup=lim_sup_fase,
-    )
-    fig_tension_linea.update_layout(
-        yaxis_title="Tensión (V)",
-        yaxis={"hoverformat": ".2f", "ticksuffix": " V"},
-        margin=dict(l=0, r=0, t=30, b=0),
-    )
+        # Tabla Fase
+        df_eventos_linea = detectar_anomalias(
+            df=df_tensiones, 
+            fases=fases_ln[0:3], 
+            prefijo="tension_",
+            label_unidad="[V]",
+            lim_inf=lim_inf_fase, 
+            lim_sup=lim_sup_fase, 
+            label_lim_inf="Subtensión", 
+            label_lim_sup="Sobretensión",
+        )
 
-    # Tabla Fase
-    df_eventos_linea = detectar_anomalias(
-        df=df_tensiones, 
-        fases=fases_ln[0:3], 
-        prefijo="tension_",
-        label_unidad="[V]",
-        lim_inf=lim_inf_fase, 
-        lim_sup=lim_sup_fase, 
-        label_lim_inf="Subtensión", 
-        label_lim_sup="Sobretensión",
-    )
+        # Gráfico Neutro
+        fig_tension_neutro = plot_bandas_trifasico(
+            df=df_tensiones, 
+            fases=fases_ln[3:], 
+            prefijo="tension_", 
+            lim_sup=lim_sup_neutro,
+        )
+        fig_tension_neutro.update_layout(
+            yaxis_title="Tensión (V)",
+            yaxis={"hoverformat": ".2f", "ticksuffix": " V"},
+            margin=dict(l=0, r=0, t=30, b=0),
+        )
 
-    # Gráfico Neutro
-    fig_tension_neutro = plot_bandas_trifasico(
-        df=df_tensiones, 
-        fases=fases_ln[3:], 
-        prefijo="tension_", 
-        lim_sup=lim_sup_neutro,
-    )
-    fig_tension_neutro.update_layout(
-        yaxis_title="Tensión (V)",
-        yaxis={"hoverformat": ".2f", "ticksuffix": " V"},
-        margin=dict(l=0, r=0, t=30, b=0),
-    )
+        # Tabla Neutro
+        df_eventos_neutro = detectar_anomalias(
+            df=df_tensiones, 
+            fases=fases_ln[3:], 
+            prefijo="tension_", 
+            label_unidad="[V]",
+            lim_sup=lim_sup_neutro, 
+            label_lim_sup="Sobretensión",
+        )
 
-    # Tabla Neutro
-    df_eventos_neutro = detectar_anomalias(
-        df=df_tensiones, 
-        fases=fases_ln[3:], 
-        prefijo="tension_", 
-        label_unidad="[V]",
-        lim_sup=lim_sup_neutro, 
-        label_lim_sup="Sobretensión",
-    )
-
-    # Guardar caché para el reporte automático
-    st.session_state['rep_df_resumen_tension'] = df_resumen_tension
-    st.session_state['rep_fig_tension_linea'] = fig_tension_linea
-    st.session_state['rep_fig_tension_neutro'] = fig_tension_neutro
+        # Guardar caché para el reporte automático
+        st.session_state['rep_df_resumen_tension'] = df_resumen_tension
+        st.session_state['rep_fig_tension_linea'] = fig_tension_linea
+        st.session_state['rep_fig_tension_neutro'] = fig_tension_neutro
 
     # ==========================================
     # 4. RENDERIZADO VISUAL

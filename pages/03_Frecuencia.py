@@ -58,41 +58,41 @@ if 'tablas_procesadas' in st.session_state:
     # ==========================================
     # 3. CÁLCULOS BACKEND
     # ==========================================
+    with st.spinner("Procesando gráficos y tablas..."):
+        # Tabla estadísticos de resumen
+        df_resumen_frecuencia = resumir_series(
+            df=df_frecuencia,
+            fases=fases_frec,
+            label_unidad="[Hz]"
+        )
 
-    # Tabla estadísticos de resumen
-    df_resumen_frecuencia = resumir_series(
-        df=df_frecuencia,
-        fases=fases_frec,
-        label_unidad="[Hz]"
-    )
+        # Gráfico de Frecuencia
+        fig_frecuencia = plot_bandas_trifasico(
+            df=df_frecuencia, 
+            fases=fases_frec, 
+            lim_inf=lim_inf_frec, 
+            lim_sup=lim_sup_frec,
+        )
+        fig_frecuencia.update_layout(
+            yaxis_title="Frecuencia (Hz)",
+            yaxis={"hoverformat": ".2f", "ticksuffix": " Hz"},
+            margin=dict(l=0, r=0, t=30, b=0),
+        )
 
-    # Gráfico de Frecuencia
-    fig_frecuencia = plot_bandas_trifasico(
-        df=df_frecuencia, 
-        fases=fases_frec, 
-        lim_inf=lim_inf_frec, 
-        lim_sup=lim_sup_frec,
-    )
-    fig_frecuencia.update_layout(
-        yaxis_title="Frecuencia (Hz)",
-        yaxis={"hoverformat": ".2f", "ticksuffix": " Hz"},
-        margin=dict(l=0, r=0, t=30, b=0),
-    )
+        # Tabla de Anomalías
+        df_eventos_frecuencia = detectar_anomalias(
+            df=df_frecuencia, 
+            fases=fases_frec, 
+            label_unidad="[Hz]",
+            lim_inf=lim_inf_frec, 
+            lim_sup=lim_sup_frec, 
+            label_lim_inf="Subfrecuencia", 
+            label_lim_sup="Sobrefrecuencia",
+        )
 
-    # Tabla de Anomalías
-    df_eventos_frecuencia = detectar_anomalias(
-        df=df_frecuencia, 
-        fases=fases_frec, 
-        label_unidad="[Hz]",
-        lim_inf=lim_inf_frec, 
-        lim_sup=lim_sup_frec, 
-        label_lim_inf="Subfrecuencia", 
-        label_lim_sup="Sobrefrecuencia",
-    )
-
-    # Guardar caché para el reporte automático
-    st.session_state['rep_df_resumen_frecuencia'] = df_resumen_frecuencia
-    st.session_state['rep_fig_frecuencia'] = fig_frecuencia
+        # Guardar caché para el reporte automático
+        st.session_state['rep_df_resumen_frecuencia'] = df_resumen_frecuencia
+        st.session_state['rep_fig_frecuencia'] = fig_frecuencia
 
     # ==========================================
     # 4. RENDERIZADO VISUAL

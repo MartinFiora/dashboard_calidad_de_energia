@@ -88,103 +88,103 @@ if 'tablas_procesadas' in st.session_state:
     # ==========================================
     # 3. CÁLCULOS BACKEND
     # ==========================================
+    with st.spinner("Procesando gráficos y tablas..."):
+        # Tabla estadísticos de resumen
+        
+        df_resumen_potencias = resumir_series(
+            df=df_potencias,
+            fases=fases,
+        )
 
-    # Tabla estadísticos de resumen
-    
-    df_resumen_potencias = resumir_series(
-        df=df_potencias,
-        fases=fases,
-    )
+        # Gráfico Potencia Aparente
+        fig_pot_aparente = plot_bandas_trifasico(
+            df=df_potencias, 
+            fases=fases[0:1], 
+            lim_sup=lim_sup_pot_aparente,
+        )
+        fig_pot_aparente.update_layout(
+            yaxis_title="Potencia Aparente (VA)",
+            yaxis={"hoverformat": ".0f", "ticksuffix": " VA"},
+            margin=dict(l=0, r=0, t=30, b=0),
+        )
 
-    # Gráfico Potencia Aparente
-    fig_pot_aparente = plot_bandas_trifasico(
-        df=df_potencias, 
-        fases=fases[0:1], 
-        lim_sup=lim_sup_pot_aparente,
-    )
-    fig_pot_aparente.update_layout(
-        yaxis_title="Potencia Aparente (VA)",
-        yaxis={"hoverformat": ".0f", "ticksuffix": " VA"},
-        margin=dict(l=0, r=0, t=30, b=0),
-    )
+        # Tabla Potencia Aparente
+        df_eventos_pot_aparente = detectar_anomalias(
+            df=df_potencias, 
+            fases=fases[0:1],  
+            label_unidad="[VA]",
+            lim_sup=lim_sup_pot_aparente, 
+            label_lim_sup="Sobrecarga",
+        )
 
-    # Tabla Potencia Aparente
-    df_eventos_pot_aparente = detectar_anomalias(
-        df=df_potencias, 
-        fases=fases[0:1],  
-        label_unidad="[VA]",
-        lim_sup=lim_sup_pot_aparente, 
-        label_lim_sup="Sobrecarga",
-    )
+        # Gráfico Potencia Activa
+        fig_pot_activa = plot_bandas_trifasico(
+            df=df_potencias, 
+            fases=fases[1:2], 
+            lim_sup=lim_sup_pot_activa,
+        )
+        fig_pot_activa.update_layout(
+            yaxis_title="Potencia Activa (W)",
+            yaxis={"hoverformat": ".0f", "ticksuffix": " W"},
+            margin=dict(l=0, r=0, t=30, b=0),
+        )
 
-    # Gráfico Potencia Activa
-    fig_pot_activa = plot_bandas_trifasico(
-        df=df_potencias, 
-        fases=fases[1:2], 
-        lim_sup=lim_sup_pot_activa,
-    )
-    fig_pot_activa.update_layout(
-        yaxis_title="Potencia Activa (W)",
-        yaxis={"hoverformat": ".0f", "ticksuffix": " W"},
-        margin=dict(l=0, r=0, t=30, b=0),
-    )
+        # Tabla Potencia Activa
+        df_eventos_pot_activa = detectar_anomalias(
+            df=df_potencias, 
+            fases=fases[1:2],  
+            label_unidad="[W]",
+            lim_sup=lim_sup_pot_activa, 
+            label_lim_sup="Sobrecarga",
+        )
+        
+        # Gráfico Potencia Reactiva
+        fig_pot_reactiva = plot_bandas_trifasico(
+            df=df_potencias, 
+            fases=fases[2:3], 
+            lim_sup=lim_sup_pot_reactiva,
+        )
+        fig_pot_reactiva.update_layout(
+            yaxis_title="Potencia Reactiva (VAr)",
+            yaxis={"hoverformat": ".0f", "ticksuffix": " VAr"},
+            margin=dict(l=0, r=0, t=30, b=0),
+        )
 
-    # Tabla Potencia Activa
-    df_eventos_pot_activa = detectar_anomalias(
-        df=df_potencias, 
-        fases=fases[1:2],  
-        label_unidad="[W]",
-        lim_sup=lim_sup_pot_activa, 
-        label_lim_sup="Sobrecarga",
-    )
-    
-    # Gráfico Potencia Reactiva
-    fig_pot_reactiva = plot_bandas_trifasico(
-        df=df_potencias, 
-        fases=fases[2:3], 
-        lim_sup=lim_sup_pot_reactiva,
-    )
-    fig_pot_reactiva.update_layout(
-        yaxis_title="Potencia Reactiva (VAr)",
-        yaxis={"hoverformat": ".0f", "ticksuffix": " VAr"},
-        margin=dict(l=0, r=0, t=30, b=0),
-    )
+        # Tabla Potencia Reactiva
+        df_eventos_pot_reactiva = detectar_anomalias(
+            df=df_potencias, 
+            fases=fases[2:3],  
+            label_unidad="[VAr]",
+            lim_sup=lim_sup_pot_reactiva, 
+            label_lim_sup="Sobrecarga",
+        )
 
-    # Tabla Potencia Reactiva
-    df_eventos_pot_reactiva = detectar_anomalias(
-        df=df_potencias, 
-        fases=fases[2:3],  
-        label_unidad="[VAr]",
-        lim_sup=lim_sup_pot_reactiva, 
-        label_lim_sup="Sobrecarga",
-    )
+        # Gráfico Factor de Potencia
+        fig_fdp = plot_bandas_trifasico(
+            df=df_potencias, 
+            fases=fases[3:], 
+            lim_inf=lim_inf_fdp,
+        )
+        fig_fdp.update_layout(
+            yaxis_title="Factor de potencia",
+            yaxis={"hoverformat": ".0f"},
+            margin=dict(l=0, r=0, t=30, b=0),
+        )
 
-    # Gráfico Factor de Potencia
-    fig_fdp = plot_bandas_trifasico(
-        df=df_potencias, 
-        fases=fases[3:], 
-        lim_inf=lim_inf_fdp,
-    )
-    fig_fdp.update_layout(
-        yaxis_title="Factor de potencia",
-        yaxis={"hoverformat": ".0f"},
-        margin=dict(l=0, r=0, t=30, b=0),
-    )
+        # Tabla Factor de Potencia
+        df_eventos_fdp = detectar_anomalias(
+            df=df_potencias, 
+            fases=fases[3:],  
+            lim_inf=lim_inf_fdp, 
+            label_lim_inf="Bajo factor de potencia",
+        )
 
-    # Tabla Factor de Potencia
-    df_eventos_fdp = detectar_anomalias(
-        df=df_potencias, 
-        fases=fases[3:],  
-        lim_inf=lim_inf_fdp, 
-        label_lim_inf="Bajo factor de potencia",
-    )
-
-    # Guardar caché para el reporte automático
-    st.session_state['rep_df_resumen_potencias'] = df_resumen_potencias
-    st.session_state['rep_fig_pot_aparente'] = fig_pot_aparente
-    st.session_state['rep_fig_pot_activa'] = fig_pot_activa
-    st.session_state['rep_fig_pot_reactiva'] = fig_pot_reactiva 
-    st.session_state['rep_fig_fdp'] = fig_fdp 
+        # Guardar caché para el reporte automático
+        st.session_state['rep_df_resumen_potencias'] = df_resumen_potencias
+        st.session_state['rep_fig_pot_aparente'] = fig_pot_aparente
+        st.session_state['rep_fig_pot_activa'] = fig_pot_activa
+        st.session_state['rep_fig_pot_reactiva'] = fig_pot_reactiva 
+        st.session_state['rep_fig_fdp'] = fig_fdp 
 
 
     # ==========================================
