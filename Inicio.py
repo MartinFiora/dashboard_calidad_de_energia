@@ -36,6 +36,17 @@ else:
     
     archivo = st.file_uploader("Subir reporte de Fluke 435 (CSV)", type=["csv"])
 
+    if archivo is not None:
+        with st.spinner("Procesando datos..."):
+            try:
+                # Intenta procesar el archivo
+                tablas_procesadas = procesar_datos_fluke(archivo)
+                st.session_state['tablas_procesadas'] = tablas_procesadas
+                st.rerun()
+            except Exception as e:
+                # Si ocurre cualquier error en el parseo, muestra esta alerta
+                st.error("⚠️ El archivo cargado no coincide con el formato esperado del analizador Fluke 435. Verificá que sea el archivo correcto.")
+                
     # --------- Botón de archivo de prueba ------------
     st.markdown("**¿No tenés un archivo?**")
     if st.button("Cargar archivo de prueba"):
@@ -56,9 +67,3 @@ else:
         - **Armónicos de corriente:** Distorsión armónica total de corriente (THDi) y matriz de correlación.
         - **Reporte:** Resumen general y exportación del informe de calidad de energía en PDF.
         """)
-
-    if archivo is not None:
-        with st.spinner("Procesando datos..."):
-            tablas_procesadas = procesar_datos_fluke(archivo)
-            st.session_state['tablas_procesadas'] = tablas_procesadas
-            st.rerun()
